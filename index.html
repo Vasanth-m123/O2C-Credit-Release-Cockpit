@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Credit Release Cockpit</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Order-to-Cash</p>
+          <h1>Credit Release Cockpit</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="secondary-btn">Export</button>
+          <button class="primary-btn">Review Queue</button>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="kpi-grid" aria-label="Summary KPIs">
+          <article class="kpi-card">
+            <span class="kpi-label">Total Orders</span>
+            <strong id="totalOrders">0</strong>
+            <small class="delta positive">+8.4% vs last week</small>
+          </article>
+
+          <article class="kpi-card danger">
+            <span class="kpi-label">Blocked Orders</span>
+            <strong id="blockedOrders">0</strong>
+            <small class="delta negative">6 require escalation</small>
+          </article>
+
+          <article class="kpi-card warning">
+            <span class="kpi-label">Orders Pending Review</span>
+            <strong id="pendingReview">0</strong>
+            <small class="delta warning-text">2 due today</small>
+          </article>
+
+          <article class="kpi-card success">
+            <span class="kpi-label">Total Credit Exposure</span>
+            <strong id="creditExposure">$0</strong>
+            <small class="delta positive">Within policy threshold</small>
+          </article>
+        </section>
+
+        <section class="panel filters-panel">
+          <div class="panel-header compact">
+            <h2>Order Filters</h2>
+          </div>
+
+          <div class="filter-row">
+            <label>
+              Customer
+              <input type="text" placeholder="Search customer" />
+            </label>
+            <label>
+              Risk Level
+              <select>
+                <option>All Levels</option>
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+              </select>
+            </label>
+            <label>
+              Region
+              <select>
+                <option>All Regions</option>
+                <option>North</option>
+                <option>South</option>
+                <option>East</option>
+                <option>West</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel table-panel">
+          <div class="panel-header">
+            <h2>Open Sales Orders</h2>
+            <button class="secondary-btn">Refresh</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sales Order ID</th>
+                  <th>Customer</th>
+                  <th>Order Amount</th>
+                  <th>Credit Limit</th>
+                  <th>Risk Level</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="orderTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
